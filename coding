@@ -1,0 +1,73 @@
+CREATE TABLE mahasiswa (
+	id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	nama VARCHAR(100),
+	npm CHAR(10) NOT NULL UNIQUE,
+	jurusan VARCHAR(100),
+	email VARCHAR(100),
+	umur INT,
+	tanggal_masuk TIMESTAMP,
+	nilai_awal INT,
+	nilai_akhir INT
+) ;
+
+SELECT * FROM mahasiswa;
+
+DROP TABLE mahasiswa;
+
+INSERT INTO mahasiswa (nama,npm,jurusan,email,umur,tanggal_masuk,nilai_awal,nilai_akhir)
+VALUES
+('Agus Rojak','000001','Informatika','agus@gmail.com',21,NOW(),80,90),
+('Mamang Resing','000002','Informatika','mangres@gmail.com',18,NOW(),30,50),
+('Deden Batagor','000003','Sipil','denba@gmail.com',20,NOW(),30,50),
+('Siti Maemunah','000004','Informatika','sitma@gmail.com',19,NOW(),40,90),
+('Jujun Junaedi','000005','Industri','junjun@gmail.com',25,NOW(),75,90);
+
+--operator pembanding
+SELECT * FROM mahasiswa WHERE jurusan = 'Informatika';
+SELECT * FROM mahasiswa WHERE jurusan != 'Informatika';
+
+SELECT * FROM mahasiswa WHERE umur <= 20;
+SELECT * FROM mahasiswa WHERE umur >= 20;
+
+SELECT * FROM mahasiswa WHERE jurusan IN('Informatika','Sipil','Industri');
+SELECT * FROM mahasiswa WHERE jurusan NOT IN('Informatika','Sipil');
+
+SELECT * FROM mahasiswa WHERE umur BETWEEN 19 AND 23;
+
+SELECT * FROM mahasiswa WHERE nama LIKE '%Ma%';
+
+--fungsi untuk STRING
+SELECT UPPER(nama) as nama_besar FROM mahasiswa;
+SELECT LOWER(nama) as nama_kecil FROM mahasiswa;
+
+SELECT nama, LENGTH(npm) as jumlah_huruf_npm FROM mahasiswa;
+SELECT CONCAT('Hello','World');
+
+SELECT nama, SUBSTRING(nama FROM 1 FOR 2) as huruf_pertama FROM mahasiswa;
+
+--fungsi numerik
+SELECT ROUND(3.3);
+SELECT CEIL(3.6);
+SELECT FLOOR(3.2);
+SELECT POWER(2.3);
+
+--fungsi waktu
+SELECT CURRENT_TIME;
+SELECT CURRENT_DATE;
+SELECT NOW();
+
+SELECT nama, AGE(CURRENT_DATE, tanggal_masuk) as umur_nama FROM mahasiswa;
+
+--fungsi agregasi
+SELECT COUNT(*) AS jumlah_mahasiswa FROM mahasiswa;
+SELECT AVG(nilai_awal) as rata_nilai_awal FROM mahasiswa;
+SELECT MAX(nilai_awal) FROM mahasiswa;
+SELECT MIN(nilai_awal) FROM mahasiswa;
+SELECT SUM(nilai_awal) FROM mahasiswa;
+
+--views
+CREATE VIEW view_rata_rata_awal AS 
+SELECT AVG(nilai_awal) AS rata_nilai_awal FROM mahasiswa;
+
+SELECT * FROM view_rata_rata_awal;
+
